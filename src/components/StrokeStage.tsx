@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Lesson } from '../lib/lessons';
+import type { LineLesson } from '../lib/lessons';
 import { splitSubpaths } from '../lib/lessons';
 import type { Speed } from '../lib/db';
 
@@ -11,7 +11,7 @@ const GAP_MS = 120;
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 interface Props {
-  lesson: Lesson;
+  lesson: LineLesson;
   /** Index of the step being drawn. Earlier steps are grey; this one animates in berry. */
   step: number;
   speed: Speed;

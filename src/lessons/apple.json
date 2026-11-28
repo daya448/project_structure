@@ -1,0 +1,241 @@
+{
+  "id": "apple",
+  "kind": "sketch",
+  "world": "yummy-food",
+  "title": "Shiny Apple",
+  "difficulty": 3,
+  "viewBox": "0 0 400 400",
+  "steps": [
+    {
+      "say": "Press very softly and draw a big circle. This is a guide, so it doesn't need to be perfect.",
+      "keyPart": "guide circle",
+      "ops": [
+        {
+          "tool": "line",
+          "paths": [
+            "M92 215 A108 108 0 1 0 308 215 A108 108 0 1 0 92 215"
+          ],
+          "pressure": 0.16
+        }
+      ]
+    },
+    {
+      "say": "Now draw the apple shape over your guide. Make a little dip at the top and two soft bumps at the bottom.",
+      "keyPart": "apple outline",
+      "ops": [
+        {
+          "tool": "line",
+          "paths": [
+            "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z"
+          ],
+          "pressure": 0.42
+        }
+      ]
+    },
+    {
+      "say": "Add a thin stem coming out of the dip, and a leaf with a line down the middle.",
+      "keyPart": "stem and leaf",
+      "ops": [
+        {
+          "tool": "line",
+          "paths": [
+            "M197 129 C195 112 199 96 207 84 M207 84 L213 87 M213 87 C206 99 204 113 205 129",
+            "M210 99 C224 76 254 70 274 78 C262 101 233 109 210 99 Z"
+          ],
+          "pressure": 0.42
+        },
+        {
+          "tool": "line",
+          "paths": [
+            "M212 98 C232 91 252 84 270 80"
+          ],
+          "pressure": 0.25
+        }
+      ]
+    },
+    {
+      "say": "Gently rub out the guide circle wherever it sticks out from your apple.",
+      "keyPart": "erase guide",
+      "ops": [
+        {
+          "tool": "erase",
+          "paths": [
+            "M92 215 A108 108 0 1 0 308 215 A108 108 0 1 0 92 215"
+          ],
+          "width": 9,
+          "strength": 1
+        }
+      ]
+    },
+    {
+      "say": "Tilt your pencil on its side and shade the whole apple very lightly. Leave a small white patch near the top left. That's where the light shines.",
+      "keyPart": "light base shading",
+      "ops": [
+        {
+          "tool": "tone",
+          "region": "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z",
+          "exclude": "M134 168 A16 24 0 1 0 166 168 A16 24 0 1 0 134 168",
+          "angle": 35,
+          "gradient": {
+            "type": "radial",
+            "from": [
+              140,
+              160
+            ],
+            "r0": 25,
+            "r1": 200,
+            "v0": 0.06,
+            "v1": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "say": "Press a little harder on the right side and along the bottom. That's the shadow side, far away from the light. Shade inside the dip at the top too.",
+      "keyPart": "shadow side",
+      "ops": [
+        {
+          "tool": "tone",
+          "region": "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z",
+          "exclude": "M134 168 A16 24 0 1 0 166 168 A16 24 0 1 0 134 168",
+          "angle": -50,
+          "gradient": {
+            "type": "radial",
+            "from": [
+              140,
+              160
+            ],
+            "r0": 95,
+            "r1": 185,
+            "v0": 0,
+            "v1": 0.72
+          }
+        },
+        {
+          "tool": "tone",
+          "region": "M176 136 C186 126 214 126 224 136 C214 146 186 146 176 136 Z",
+          "angle": 10,
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "say": "Now blend! Rub gently in little circles with your finger or a tissue, so the light and dark melt together.",
+      "keyPart": "blending",
+      "ops": [
+        {
+          "tool": "blend",
+          "region": "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z",
+          "radius": 4
+        }
+      ]
+    },
+    {
+      "say": "Shade the stem nice and dark. Shade the leaf lightly, a bit darker below the middle line, then blend it softly.",
+      "keyPart": "stem and leaf shading",
+      "ops": [
+        {
+          "tool": "tone",
+          "region": "M196 129 C194 112 198 95 207 83 L213 87 C206 99 204 113 205 129 Z",
+          "angle": 75,
+          "value": 0.75
+        },
+        {
+          "tool": "tone",
+          "region": "M210 99 C224 76 254 70 274 78 C262 101 233 109 210 99 Z",
+          "angle": 20,
+          "gradient": {
+            "type": "linear",
+            "from": [
+              240,
+              82
+            ],
+            "to": [
+              240,
+              104
+            ],
+            "v0": 0.12,
+            "v1": 0.5
+          }
+        },
+        {
+          "tool": "blend",
+          "region": "M210 99 C224 76 254 70 274 78 C262 101 233 109 210 99 Z",
+          "radius": 2
+        }
+      ]
+    },
+    {
+      "say": "Draw a shadow on the table, darkest right under the apple and fading out to the right. Blend it too.",
+      "keyPart": "cast shadow",
+      "ops": [
+        {
+          "tool": "tone",
+          "region": "M120 322 A118 20 0 1 0 356 322 A118 20 0 1 0 120 322",
+          "exclude": "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z",
+          "angle": 0,
+          "gradient": {
+            "type": "radial",
+            "from": [
+              222,
+              318
+            ],
+            "r0": 0,
+            "r1": 130,
+            "v0": 0.7,
+            "v1": 0.03
+          }
+        },
+        {
+          "tool": "blend",
+          "region": "M120 322 A118 20 0 1 0 356 322 A118 20 0 1 0 120 322",
+          "radius": 5
+        }
+      ]
+    },
+    {
+      "say": "Last step! Use your eraser to lift out a bright shiny spot. Then go over the outline again, pressing harder on the shadow side.",
+      "keyPart": "highlight and edge",
+      "ops": [
+        {
+          "tool": "erase",
+          "paths": [
+            "M146 156 L155 159 M142 165 L158 170 M145 176 L155 180",
+            "M150 160 L150 176"
+          ],
+          "width": 10,
+          "strength": 0.9
+        },
+        {
+          "tool": "line",
+          "paths": [
+            "M200 128 C230 100 300 105 312 165 C325 230 290 310 240 318 C222 321 212 312 200 312 C188 312 178 321 160 318 C110 310 75 230 88 165 C100 105 170 100 200 128 Z"
+          ],
+          "pressure": 0.32
+        },
+        {
+          "tool": "line",
+          "paths": [
+            "M312 165 C325 230 290 310 240 318 C222 321 212 312 200 312"
+          ],
+          "pressure": 0.6
+        }
+      ]
+    }
+  ],
+  "makeItYours": "Draw a little worm peeking out of your apple!",
+  "checklist": [
+    "apple shape with a dip at the top",
+    "stem and leaf",
+    "light side and dark side",
+    "a white shiny spot",
+    "blended, smooth shading",
+    "shadow on the table"
+  ],
+  "tipsBank": [
+    "Try leaving a white spot where the light shines.",
+    "Next time, press harder on the shadow side.",
+    "Blend in little circles to make it smooth.",
+    "Add a shadow under the apple so it sits on the table."
+  ]
+}

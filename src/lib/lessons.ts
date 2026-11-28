@@ -1,3 +1,5 @@
+import type { SketchOp } from './pencil';
+
 export type WorldId = 'animals' | 'things-that-go' | 'garden' | 'yummy-food';
 
 export interface LessonStep {
@@ -6,7 +8,9 @@ export interface LessonStep {
   keyPart: string;
 }
 
-export interface Lesson {
+/** Simple line-drawing lesson: one SVG path per step. */
+export interface LineLesson {
+  kind?: 'line';
   id: string;
   world: WorldId;
   title: string;
@@ -18,6 +22,22 @@ export interface Lesson {
   tipsBank: string[];
 }
 
+export interface SketchStep {
+  say: string;
+  keyPart: string;
+  ops: SketchOp[];
+}
+
+/** Pencil-sketch lesson: each step is a list of pencil operations (line, tone, blend, erase). */
+export interface SketchLesson extends Omit<LineLesson, 'kind' | 'steps'> {
+  kind: 'sketch';
+  steps: SketchStep[];
+}
+
+export type Lesson = LineLesson | SketchLesson;
+
+export const isSketch = (l: Lesson): l is SketchLesson => l.kind === 'sketch';
+
 export interface World {
   id: WorldId;
   title: string;
@@ -28,10 +48,7 @@ export interface World {
 const modules = import.meta.glob<Lesson>('../lessons/*.json', { eager: true, import: 'default' });
 
 export const lessons: Record<string, Lesson> = {};
-for (const [path, lesson] of Object.entries(modules)) {
-  if (path.endsWith('lesson.schema.json')) continue;
-  lessons[lesson.id] = lesson;
-}
+for (const lesson of Object.values(modules)) lessons[lesson.id] = lesson;
 
 export const worlds: World[] = [
   {
@@ -65,7 +82,7 @@ export const worlds: World[] = [
     id: 'yummy-food',
     title: 'Yummy Food',
     slots: [
-      { id: 'apple', title: 'Apple', difficulty: 1 },
+      { id: 'apple', title: 'Shiny Apple', difficulty: 3 },
       { id: 'ice-cream-cone', title: 'Ice-cream cone', difficulty: 2 },
       { id: 'cupcake', title: 'Cupcake', difficulty: 3 },
     ],

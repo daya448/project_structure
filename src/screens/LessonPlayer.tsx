@@ -4,10 +4,11 @@ import { DrawCanvas, type DrawCanvasHandle } from '../components/DrawCanvas';
 import { Icon, Stars } from '../components/Icon';
 import { LessonDrawing } from '../components/LessonDrawing';
 import { Pip } from '../components/Pip';
+import { PencilStage } from '../components/PencilStage';
 import { StrokeStage } from '../components/StrokeStage';
 import { TopBar } from '../components/TopBar';
 import { recordCompletion, updateSettings, useSettings, type Mode, type Speed } from '../lib/db';
-import { lessons, type Lesson } from '../lib/lessons';
+import { isSketch, lessons, type Lesson } from '../lib/lessons';
 import { speak, stopSpeaking } from '../lib/speech';
 import './lesson.css';
 
@@ -40,7 +41,9 @@ function Player({ lesson }: { lesson: Lesson }) {
   const [mode, setMode] = useState<Mode | null>(null);
   const [cheer] = useState(() => CHEERS[Math.floor(Math.random() * CHEERS.length)]);
   const canvasRef = useRef<DrawCanvasHandle>(null);
-  const activeMode: Mode = mode ?? settings.defaultMode;
+  const sketch = isSketch(lesson);
+  // Pencil-sketch lessons are paper-only: shading needs a real pencil.
+  const activeMode: Mode = sketch ? 'paper' : (mode ?? settings.defaultMode);
   const total = lesson.steps.length;
   const current = lesson.steps[step];
   const backTo = `/world/${lesson.world}`;
@@ -53,6 +56,12 @@ function Player({ lesson }: { lesson: Lesson }) {
     () => speak(lesson.steps[step].say, { recording: { lessonId: lesson.id, stepIndex: step } }),
     [lesson, step],
   );
+
+  // Sketch steps are long, so the instruction is spoken while the step is drawn.
+  // Line steps speak after the stroke has animated (onAnimationEnd).
+  useEffect(() => {
+    if (sketch && phase === 'steps') sayStep();
+  }, [sketch, phase, sayStep, replayKey]);
 
   const goTo = (i: number) => {
     stopSpeaking();
@@ -113,7 +122,11 @@ function Player({ lesson }: { lesson: Lesson }) {
           <div className="intro-side">
             <h1 className="intro-title">{lesson.title}</h1>
             <p className="caption">{total} steps</p>
-            <ModeToggle mode={activeMode} onChange={setMode} />
+            {sketch ? (
+              <p className="caption you-need">You need: a pencil, an eraser and a tissue</p>
+            ) : (
+              <ModeToggle mode={activeMode} onChange={setMode} />
+            )}
             <button className="btn btn-primary btn-big" onClick={start} autoFocus>
               <Icon name="pencil" />
               Let's draw!
@@ -166,16 +179,20 @@ function Player({ lesson }: { lesson: Lesson }) {
     <main className={`screen lesson-player mode-${activeMode}`}>
       <TopBar back={backTo} title={lesson.title} />
       <div className="player-body">
-        <section className="stage card ruled" aria-label="Drawing stage">
-          <StrokeStage
-            lesson={lesson}
-            step={step}
-            speed={settings.speed}
-            replayKey={replayKey}
-            complete={!isSteps}
-            guideOpacity={activeMode === 'screen' && isSteps ? GUIDE_OPACITY[lesson.difficulty] : 1}
-            onAnimationEnd={isSteps ? sayStep : undefined}
-          />
+        <section className={`stage card ${sketch ? 'sketch-stage' : 'ruled'}`} aria-label="Drawing stage">
+          {sketch ? (
+            <PencilStage lesson={lesson} step={step} speed={settings.speed} replayKey={replayKey} complete={!isSteps} />
+          ) : (
+            <StrokeStage
+              lesson={lesson}
+              step={step}
+              speed={settings.speed}
+              replayKey={replayKey}
+              complete={!isSteps}
+              guideOpacity={activeMode === 'screen' && isSteps ? GUIDE_OPACITY[lesson.difficulty] : 1}
+              onAnimationEnd={isSteps ? sayStep : undefined}
+            />
+          )}
           {showCanvas && <DrawCanvas ref={canvasRef} className="stage-canvas" size={8} />}
           {showCanvas && (
             <div className="canvas-tools">
@@ -202,7 +219,7 @@ function Player({ lesson }: { lesson: Lesson }) {
                   ))}
                 </ol>
               </div>
-              <p className="caption step-say" aria-live="polite">
+              <p className={`caption step-say${current.say.length > 90 ? ' is-long' : ''}`} aria-live="polite">
                 {current.say}
               </p>
               <div className="panel-actions">
@@ -229,7 +246,7 @@ function Player({ lesson }: { lesson: Lesson }) {
                     </button>
                   ))}
                 </div>
-                <ModeToggle mode={activeMode} onChange={setMode} compact />
+                {!sketch && <ModeToggle mode={activeMode} onChange={setMode} compact />}
               </div>
             </>
           )}

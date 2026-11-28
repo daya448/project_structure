@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": ["id", "world", "title", "difficulty", "viewBox", "steps", "makeItYours", "checklist", "tipsBank"],
   "properties": {
+    "kind": { "const": "line" },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
     "world": { "enum": ["animals", "things-that-go", "garden", "yummy-food"] },
     "title": { "type": "string", "minLength": 1, "maxLength": 30 },
