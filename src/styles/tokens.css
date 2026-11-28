@@ -1,0 +1,39 @@
+:root {
+  --paper: #eef6ff;
+  --rule: #c9ddf5;
+  --graphite: #2b2f3a;
+  --sunflower: #ffc83d;
+  --leaf: #3dbe7a;
+  --berry: #e8457c;
+  --sky: #3a8dff;
+
+  /* Derived surfaces */
+  --card: #ffffff;
+  --card-edge: #d6e4f5;
+  --ink-soft: color-mix(in srgb, var(--graphite) 62%, transparent);
+  --stroke-earlier: color-mix(in srgb, var(--graphite) 38%, transparent);
+  --shadow: 0 4px 0 color-mix(in srgb, var(--graphite) 14%, transparent);
+  --on-sunflower: #2b2f3a;
+
+  --font-display: 'Grandstander', 'Comic Neue', 'Chalkboard SE', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --radius: 22px;
+  --radius-sm: 14px;
+  --tap: 64px;
+  --gutter: clamp(16px, 3vw, 32px);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c2230;
+    --graphite: #eef2fa;
+    --rule: #2e3850;
+    --card: #252d3e;
+    --card-edge: #34405a;
+    --shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}

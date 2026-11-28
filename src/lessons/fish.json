@@ -1,0 +1,36 @@
+{
+  "id": "fish",
+  "world": "animals",
+  "title": "Fish",
+  "difficulty": 1,
+  "viewBox": "0 0 400 400",
+  "steps": [
+    {
+      "path": "M80 200 A100 62 0 1 0 280 200 A100 62 0 1 0 80 200",
+      "say": "Draw a long oval, like an egg lying down. That's the fish's body.",
+      "keyPart": "body"
+    },
+    {
+      "path": "M278 200 L348 145 L348 255 Z",
+      "say": "Add a triangle at the back for the tail.",
+      "keyPart": "tail"
+    },
+    {
+      "path": "M118 182 A11 11 0 1 0 140 182 A11 11 0 1 0 118 182 M96 214 Q112 228 128 214",
+      "say": "Give your fish a round eye and a little smile.",
+      "keyPart": "eye and mouth"
+    },
+    {
+      "path": "M165 142 Q195 100 225 140 M60 120 A9 9 0 1 0 78 120 A9 9 0 1 0 60 120 M48 84 A6 6 0 1 0 60 84 A6 6 0 1 0 48 84",
+      "say": "Draw a fin on top, then some bubbles floating up.",
+      "keyPart": "fin and bubbles"
+    }
+  ],
+  "makeItYours": "Draw some wavy seaweed for your fish to swim past!",
+  "checklist": ["oval body", "triangle tail", "eye", "mouth", "fin", "bubbles"],
+  "tipsBank": [
+    "Try making the body a big, long oval.",
+    "Remember to join the tail onto the body.",
+    "Give your fish a fin on top next time."
+  ]
+}

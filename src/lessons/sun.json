@@ -1,0 +1,36 @@
+{
+  "id": "sun",
+  "world": "garden",
+  "title": "Sun",
+  "difficulty": 1,
+  "viewBox": "0 0 400 400",
+  "steps": [
+    {
+      "path": "M120 200 A80 80 0 1 0 280 200 A80 80 0 1 0 120 200",
+      "say": "Draw a big round circle in the middle of your page.",
+      "keyPart": "circle"
+    },
+    {
+      "path": "M200 100 L200 58 M271 129 L300 100 M300 200 L342 200 M271 271 L300 300 M200 300 L200 342 M129 271 L100 300 M100 200 L58 200 M129 129 L100 100",
+      "say": "Draw short straight lines all the way around. These are the sunbeams.",
+      "keyPart": "rays"
+    },
+    {
+      "path": "M165 182 A9 9 0 1 0 183 182 A9 9 0 1 0 165 182 M217 182 A9 9 0 1 0 235 182 A9 9 0 1 0 217 182 M160 218 Q200 256 240 218",
+      "say": "Give your sun two eyes and a big happy smile.",
+      "keyPart": "face"
+    },
+    {
+      "path": "M140 222 A11 11 0 1 0 162 222 A11 11 0 1 0 140 222 M238 222 A11 11 0 1 0 260 222 A11 11 0 1 0 238 222",
+      "say": "Add two round cheeks. Your sun is so cheerful!",
+      "keyPart": "cheeks"
+    }
+  ],
+  "makeItYours": "Draw a fluffy cloud next to your sun!",
+  "checklist": ["round circle", "rays all around", "eyes", "smile"],
+  "tipsBank": [
+    "Try drawing the rays all the way around.",
+    "Make the circle nice and big next time.",
+    "Give your sun a big smile."
+  ]
+}

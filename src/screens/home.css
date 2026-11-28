@@ -1,0 +1,117 @@
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.pip-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  color: var(--graphite);
+}
+
+.pip-button.is-waving {
+  animation: pip-wiggle 700ms ease-in-out;
+}
+
+@keyframes pip-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  50% { transform: rotate(6deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+.home-bubble {
+  max-width: 16ch;
+  margin: 0;
+}
+
+.home-bubble::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  translate: 0 -50%;
+  border: 14px solid transparent;
+  border-left: 0;
+  border-right-color: var(--card-edge);
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+  flex: 1;
+}
+
+.world-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 12px;
+  text-decoration: none;
+  color: var(--graphite);
+  min-height: 180px;
+  transition: transform 120ms ease;
+}
+
+.world-tile:active {
+  transform: translateY(3px);
+}
+
+.world-art {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.world-title {
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 800;
+  text-align: center;
+}
+
+.world-animals { background: color-mix(in srgb, #ff9a5c 18%, var(--card)); }
+.world-things-that-go { background: color-mix(in srgb, var(--sky) 16%, var(--card)); }
+.world-garden { background: color-mix(in srgb, var(--leaf) 18%, var(--card)); }
+.world-yummy-food { background: color-mix(in srgb, var(--berry) 14%, var(--card)); }
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.extra {
+  color: var(--graphite);
+  text-decoration: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  font-size: 20px;
+}
+
+@media (max-width: 820px) and (orientation: portrait) {
+  .world-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .world-tile {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-hero .pip-button svg {
+    width: 110px;
+    height: auto;
+  }
+  .extra {
+    font-size: 16px;
+  }
+}

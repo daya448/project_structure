@@ -1,0 +1,51 @@
+{
+  "id": "cat",
+  "world": "animals",
+  "title": "Cat",
+  "difficulty": 2,
+  "viewBox": "0 0 400 400",
+  "steps": [
+    {
+      "path": "M130 150 A70 70 0 1 0 270 150 A70 70 0 1 0 130 150",
+      "say": "Draw a big round circle for the head.",
+      "keyPart": "head"
+    },
+    {
+      "path": "M146 106 L150 52 L186 84 M214 84 L250 52 L254 106",
+      "say": "Add two pointy ears on top.",
+      "keyPart": "ears"
+    },
+    {
+      "path": "M166 140 A9 9 0 1 0 184 140 A9 9 0 1 0 166 140 M216 140 A9 9 0 1 0 234 140 A9 9 0 1 0 216 140 M191 163 L209 163 L200 174 Z M200 174 Q190 190 178 180 M200 174 Q210 190 222 180",
+      "say": "Draw two dot eyes, a little triangle nose and a smile.",
+      "keyPart": "face"
+    },
+    {
+      "path": "M158 168 L106 158 M158 180 L106 186 M242 168 L294 158 M242 180 L294 186",
+      "say": "Add long whiskers, three on each side. Well, two is fine too!",
+      "keyPart": "whiskers"
+    },
+    {
+      "path": "M152 204 C112 262 118 370 200 370 C282 370 288 262 248 204",
+      "say": "Draw a big curvy body under the head.",
+      "keyPart": "body"
+    },
+    {
+      "path": "M172 370 L172 350 M228 370 L228 350",
+      "say": "Add two little lines for the front paws.",
+      "keyPart": "paws"
+    },
+    {
+      "path": "M268 340 C338 344 352 266 312 248",
+      "say": "Finish with a long, curly tail.",
+      "keyPart": "tail"
+    }
+  ],
+  "makeItYours": "Give your cat a party hat!",
+  "checklist": ["round head", "two ears", "eyes", "whiskers", "body", "tail"],
+  "tipsBank": [
+    "Try making the head nice and round.",
+    "Remember to give your cat a tail.",
+    "Next time, add some long whiskers."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Doodle Steps lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "world", "title", "difficulty", "viewBox", "steps", "makeItYours", "checklist", "tipsBank"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "world": { "enum": ["animals", "things-that-go", "garden", "yummy-food"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "difficulty": { "enum": [1, 2, 3] },
+    "viewBox": { "const": "0 0 400 400" },
+    "steps": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "say", "keyPart"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^M[0-9MLHVCSQTAZ ,.\\-]+$" },
+          "say": { "type": "string", "minLength": 5, "maxLength": 140 },
+          "keyPart": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "makeItYours": { "type": "string", "minLength": 5, "maxLength": 120 },
+    "checklist": { "type": "array", "minItems": 4, "maxItems": 7, "items": { "type": "string" } },
+    "tipsBank": { "type": "array", "minItems": 2, "items": { "type": "string", "maxLength": 80 } }
+  }
+}
